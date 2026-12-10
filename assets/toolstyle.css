@@ -1,0 +1,37 @@
+/* toolstyle.css: the universal style for every tool in the "tools" repository. */
+/* Base Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Root */
+body {
+  background-color: #FFFEF2;
+  color: #2e2d2b;
+  font-family: 'Lato', sans-serif;
+  line-height: 1.7;
+}
+p {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: none;
+}
+
+/* Links */
+a {
+  color: #4A0404;
+  text-decoration: underline;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+/* Footer */
+.footer {
+  margin-top: 48px;
+  font-size: 0.875rem;
+  color: #B0B0B0;
+}
