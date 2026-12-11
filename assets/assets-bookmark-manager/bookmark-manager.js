@@ -1246,12 +1246,14 @@
 
     wrap.appendChild(el("div", "msg-body", message.content));
 
-    const actions = el("div", "msg-actions");
-    const remove = el("button", "", "Delete");
-    remove.type = "button";
-    remove.addEventListener("click", () => tDeleteMessage(message));
-    actions.appendChild(remove);
-    wrap.appendChild(actions);
+    if (message.role === "user") {
+      const actions = el("div", "msg-actions");
+      const remove = el("button", "", "Delete");
+      remove.type = "button";
+      remove.addEventListener("click", () => tDeleteMessage(message));
+      actions.appendChild(remove);
+      wrap.appendChild(actions);
+    }
     return wrap;
   }
 
@@ -1350,11 +1352,12 @@
   }
 
   async function tDeleteMessage(message) {
-    if (!window.confirm("Delete this message? It will also be removed from the database.")) return;
+    if (!window.confirm("Delete this message and its translation? They will also be removed from the database.")) return;
     const tabId = tState.activeId;
     try {
-      await api(`/api/translate/messages/${message.id}`, { method: "DELETE" });
-      tState.messages[tabId] = tState.messages[tabId].filter((item) => item.id !== message.id);
+      const data = await api(`/api/translate/messages/${message.id}`, { method: "DELETE" });
+      const gone = Array.isArray(data.deleted_ids) ? data.deleted_ids : [message.id];
+      tState.messages[tabId] = tState.messages[tabId].filter((item) => !gone.includes(item.id));
       if (tState.activeId === tabId) tRenderMessages();
     } catch (error) {
       showError(error.message);
