@@ -210,7 +210,7 @@ a.vm-text { color: var(--teal); text-decoration: underline; }
 .tool-menu button[aria-checked="true"] { font-weight: 700; color: var(--maroon); background: var(--tab-idle); }
 
 /* Each tool fills the content area */
-.tool { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+div.tool { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 
 /* Popups that cover the whole screen (Prompts, Translate, Image to Text) */
 .modal.full, .layout.sidebar-collapsed .modal.full { left: 0; }
