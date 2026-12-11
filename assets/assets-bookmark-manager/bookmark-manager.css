@@ -291,7 +291,7 @@ body:has(.layout.sidebar-collapsed) .dialog.wide { width: calc(100% - var(--rail
 .messages .empty { margin: auto; max-width: 36ch; color: #777; text-align: center; }
 .msg { max-width: min(720px, 88%); padding: 10px 14px; border-radius: 8px; }
 .msg-user { align-self: flex-end; background: var(--teal); color: var(--cream); }
-.msg-assistant { align-self: flex-start; background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--maroon); }
+.msg-assistant { align-self: flex-start; background: var(--paper); border: 1px solid var(--line); }
 .msg-removed { background: transparent; border: 1px dashed var(--field); color: #666; font-style: italic; line-height: 1.5; }
 .msg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
 .msg-head-end { justify-content: flex-end; }
