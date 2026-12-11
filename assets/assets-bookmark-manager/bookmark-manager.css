@@ -235,7 +235,7 @@ body:has(.layout.sidebar-collapsed) .dialog.wide { width: calc(100% - var(--rail
 .card-ismco  { --c: #B83232; }
 .card-other  { --c: #B85C00; }
 .card-inputs { --c: #806600; }
-.card { position: relative; display: flex; flex-direction: column; gap: 8px; aspect-ratio: 1 / 1; padding: 16px; border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 6px; background: var(--panel); overflow: hidden; cursor: pointer; }
+.card { position: relative; display: flex; flex-direction: column; gap: 8px; aspect-ratio: 1 / 1; padding: 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); overflow: hidden; cursor: pointer; }
 .card:hover { background: #f2efdf; }
 .card h3 { padding-right: 34px; font: 700 0.95rem/1.35 'Montserrat', sans-serif; color: var(--maroon); overflow-wrap: anywhere; }
 .card-snippet { font-size: 0.88rem; line-height: 1.5; color: #555; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 6; line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
