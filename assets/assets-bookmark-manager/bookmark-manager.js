@@ -1152,6 +1152,10 @@
   const tSettingsMenu = $("t-settingsMenu");
   const tClearButton = $("t-clearButton");
   const tDeleteTabButton = $("t-deleteTabButton");
+  const tConvTitle = $("t-convTitle");
+  const tTitleInput = $("t-titleInput");
+  const tEditTitleButton = $("t-editTitleButton");
+  const tSaveTitleButton = $("t-saveTitleButton");
   const tMessagesEl = $("t-messages");
   const tComposer = $("t-composer");
   const tInputText = $("t-inputText");
@@ -1173,7 +1177,8 @@
     messages: {},
     activeId: null,
     pending: null,
-    busy: false
+    busy: false,
+    editingTitle: false
   };
 
   function tReset() {
@@ -1186,6 +1191,8 @@
     tMessagesEl.replaceChildren();
     tTabList.replaceChildren();
     tModeSelect.replaceChildren();
+    tConvTitle.textContent = "";
+    tSetTitleEditing(false);
   }
 
   /* ---------- Rendering ---------- */
@@ -1197,7 +1204,15 @@
     return mode ? mode.label : id || "";
   }
 
+  // The title in the header always shows the same text as the tab in the sidebar.
+  function tRenderTitle() {
+    const tab = tActiveTab();
+    tConvTitle.textContent = tab ? tab.title : "";
+    tEditTitleButton.disabled = !tab;
+  }
+
   function tRenderTabs() {
+    tRenderTitle();
     tTabList.replaceChildren();
     tState.tabs.forEach((tab) => {
       const button = el("button", "tab-item");
@@ -1283,6 +1298,7 @@
   /* ---------- Tabs and messages ---------- */
 
   async function tSetActive(id) {
+    tSetTitleEditing(false);
     tState.activeId = id;
     store.set(KEY_T_TAB, String(id));
     showError("");
@@ -1333,6 +1349,49 @@
     }
     const saved = Number(store.get(KEY_T_TAB));
     await tSetActive(tState.tabs.some((tab) => tab.id === saved) ? saved : tState.tabs[0].id);
+  }
+
+  /* ---------- Edit the tab title ---------- */
+
+  function tSetTitleEditing(on) {
+    tState.editingTitle = Boolean(on && tActiveTab());
+    tConvTitle.hidden = tState.editingTitle;
+    tTitleInput.hidden = !tState.editingTitle;
+    tEditTitleButton.hidden = tState.editingTitle;
+    tSaveTitleButton.hidden = !tState.editingTitle;
+    if (tState.editingTitle) {
+      tTitleInput.value = tActiveTab().title;
+      tTitleInput.focus();
+      tTitleInput.select();
+    }
+  }
+
+  async function tSaveTitle() {
+    const tab = tActiveTab();
+    if (!tab || !tState.editingTitle) return;
+    const title = tTitleInput.value.replace(/\s+/g, " ").trim();
+    if (!title) {
+      showError("Type a title for this tab.");
+      tTitleInput.focus();
+      return;
+    }
+    if (title === tab.title) {
+      showError("");
+      tSetTitleEditing(false);
+      return;
+    }
+    tSaveTitleButton.disabled = true;
+    try {
+      const data = await api(`/api/translate/tabs/${tab.id}`, { method: "PUT", body: { title } });
+      tab.title = data.tab.title;
+      showError("");
+      tSetTitleEditing(false);
+      tRenderTabs();
+    } catch (error) {
+      showError(error.message);
+    } finally {
+      tSaveTitleButton.disabled = false;
+    }
   }
 
   async function tChangeMode() {
@@ -1494,6 +1553,18 @@
   });
   tDeleteForm.addEventListener("submit", tDeleteTab);
 
+  tEditTitleButton.addEventListener("click", () => tSetTitleEditing(true));
+  tSaveTitleButton.addEventListener("click", tSaveTitle);
+  tTitleInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      tSaveTitle();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      tSetTitleEditing(false);
+    }
+  });
+
   /* =====================================================================
      Image to Text (from image2text.js). Photos are stored in Google Drive.
      ===================================================================== */
@@ -1513,6 +1584,9 @@
   const iTabList = $("nav-image2text");
   const iConvTitle = $("i-convTitle");
   const iDeleteTabButton = $("i-deleteTabButton");
+  const iTitleInput = $("i-titleInput");
+  const iEditTitleButton = $("i-editTitleButton");
+  const iSaveTitleButton = $("i-saveTitleButton");
   const iMessagesEl = $("i-messages");
   const iComposer = $("i-composer");
   const slotsEl = $("i-slots");
@@ -1534,6 +1608,7 @@
   const viewerName = $("i-viewerName");
 
   const iState = {
+    editingTitle: false,
     tabs: [],
     messages: {},        // tabId -> messages
     slots: {},           // tabId -> photos waiting in the upload field
@@ -1565,6 +1640,7 @@
     iTabList.replaceChildren();
     slotsEl.replaceChildren();
     iConvTitle.textContent = "";
+    iSetTitleEditing(false);
     closeAddTab();
   }
 
@@ -1708,6 +1784,7 @@
     const tab = iActiveTab();
     iConvTitle.textContent = tab ? tab.title : "";
     iDeleteTabButton.disabled = !tab;
+    iEditTitleButton.disabled = !tab;
   }
 
   function renderSlots() {
@@ -1855,6 +1932,7 @@
   /* ---------- Tabs ---------- */
 
   async function iSetActive(id) {
+    iSetTitleEditing(false);
     iState.activeId = id;
     if (id != null) store.set(KEY_I_TAB, String(id));
     showError("");
@@ -1905,6 +1983,50 @@
       showFormError(addTabError, error.message);
     } finally {
       addTabSubmit.disabled = false;
+    }
+  }
+
+  /* ---------- Edit the tab title ---------- */
+
+  function iSetTitleEditing(on) {
+    iState.editingTitle = Boolean(on && iActiveTab());
+    iConvTitle.hidden = iState.editingTitle;
+    iTitleInput.hidden = !iState.editingTitle;
+    iEditTitleButton.hidden = iState.editingTitle;
+    iSaveTitleButton.hidden = !iState.editingTitle;
+    if (iState.editingTitle) {
+      iTitleInput.value = iActiveTab().title;
+      iTitleInput.focus();
+      iTitleInput.select();
+    }
+  }
+
+  async function iSaveTitle() {
+    const tab = iActiveTab();
+    if (!tab || !iState.editingTitle) return;
+    const title = iTitleInput.value.replace(/\s+/g, " ").trim();
+    if (!title) {
+      showError("Type what this tab is for.");
+      iTitleInput.focus();
+      return;
+    }
+    if (title === tab.title) {
+      showError("");
+      iSetTitleEditing(false);
+      return;
+    }
+    iSaveTitleButton.disabled = true;
+    try {
+      const data = await api(`/api/image2text/tabs/${tab.id}`, { method: "PUT", body: { title } });
+      tab.title = data.tab.title;
+      showError("");
+      iSetTitleEditing(false);
+      iRenderTabs();
+      iRenderHeader();
+    } catch (error) {
+      showError(error.message);
+    } finally {
+      iSaveTitleButton.disabled = false;
     }
   }
 
@@ -2160,6 +2282,17 @@
   addTabForm.addEventListener("submit", iAddTab);
 
   iDeleteTabButton.addEventListener("click", openDeleteTab);
+  iEditTitleButton.addEventListener("click", () => iSetTitleEditing(true));
+  iSaveTitleButton.addEventListener("click", iSaveTitle);
+  iTitleInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      iSaveTitle();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      iSetTitleEditing(false);
+    }
+  });
   iDeleteTabPhrase.addEventListener("input", () => {
     iDeleteTabConfirm.disabled = iDeleteTabPhrase.value.trim() !== DELETE_PHRASE;
   });

@@ -16,6 +16,9 @@
 <!-- Icons for the tool picker, the New translation / Add tab button and the Translate settings button -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-t-bookmark" viewBox="0 0 20 20"><path d="M5.5 3h9v14L10 13.5 5.5 17z"/></symbol><symbol id="i-t-prompts" viewBox="0 0 20 20"><rect x="3.5" y="2.5" width="13" height="15" rx="1.5"/><path d="M6.5 6.5h7M6.5 10h7M6.5 13.5h4"/></symbol><symbol id="i-t-translate" viewBox="0 0 20 20"><path d="M2.5 4.5h8M6.5 3v1.5M4 4.5c.5 3 2.5 5 5 6M9 4.5c-.5 3-2.5 5-5.5 6.5M10.5 17l3-8 3 8M11.5 14.5h4"/></symbol><symbol id="i-t-image" viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M17.5 13l-4-4-8 7.5"/></symbol><symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol><symbol id="i-gear" viewBox="0 0 20 20"><circle cx="10" cy="10" r="2.6"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4"/></symbol></svg>
 
+<!-- Icon for the Save title button -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></symbol></svg>
+
 <!-- Login: shown before anyone can enter the tool -->
 <div id="loginView" class="login-view">
   <form id="loginForm" class="login-card">
@@ -137,6 +140,10 @@
           <span class="sr-only">Translation mode</span>
           <select id="t-modeSelect"></select>
         </label>
+        <h1 id="t-convTitle" class="conv-title"></h1>
+        <input id="t-titleInput" class="conv-title-input" type="text" maxlength="80" aria-label="Tab title" autocomplete="off" hidden>
+        <button id="t-editTitleButton" class="ic" type="button" aria-label="Edit title" title="Edit title"><svg aria-hidden="true"><use href="#i-edit"/></svg></button>
+        <button id="t-saveTitleButton" class="ic" type="button" aria-label="Save title" title="Save title" hidden><svg aria-hidden="true"><use href="#i-check"/></svg></button>
         <div class="settings-wrap">
           <button id="t-settingsButton" class="ic" type="button" aria-label="Settings" aria-haspopup="menu" aria-expanded="false"><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
           <div id="t-settingsMenu" class="settings-menu" role="menu" hidden>
@@ -158,6 +165,9 @@
       <header class="conv-header">
         <button class="ic ptoggle js-sidebar-toggle" type="button" title="Open sidebar" aria-label="Toggle sidebar" aria-expanded="true"><svg aria-hidden="true"><use href="#i-side"/></svg></button>
         <h1 id="i-convTitle" class="conv-title"></h1>
+        <input id="i-titleInput" class="conv-title-input" type="text" maxlength="80" aria-label="Tab title" autocomplete="off" hidden>
+        <button id="i-editTitleButton" class="ic" type="button" aria-label="Edit title" title="Edit title"><svg aria-hidden="true"><use href="#i-edit"/></svg></button>
+        <button id="i-saveTitleButton" class="ic" type="button" aria-label="Save title" title="Save title" hidden><svg aria-hidden="true"><use href="#i-check"/></svg></button>
         <button id="i-deleteTabButton" class="ic danger-ic" type="button" aria-label="Delete tab" title="Delete tab"><svg aria-hidden="true"><use href="#i-del"/></svg></button>
       </header>
       <div id="i-messages" class="messages" aria-live="polite"></div>

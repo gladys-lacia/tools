@@ -279,6 +279,7 @@ body:has(.layout.sidebar-collapsed) .dialog.wide { width: calc(100% - var(--rail
 .conv-header { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
 .conv-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 1.1rem 'Montserrat', sans-serif; color: var(--maroon); }
 .ic.danger-ic svg { stroke: var(--danger); }
+.conv-title-input { flex: 1; min-width: 0; padding: 6px 9px; border: 1px solid var(--field); border-radius: 4px; background: var(--paper); font: 700 1.1rem 'Montserrat', sans-serif; color: var(--maroon); }
 .mode-picker { min-width: 0; }
 .mode-picker select { max-width: 100%; padding: 7px 9px; border: 1px solid var(--field); border-radius: 4px; background: var(--paper); }
 
